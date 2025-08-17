@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ยาแก้ไข้</title>
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 30px 15px;
+      text-align: center;
+    }
+
+    .image-box {
+      background: linear-gradient(to bottom right, #d5e9dc, #b7d7cc);
+      border-radius: 30px;
+      padding: 20px;
+      margin: 0 auto 30px;
+      max-width: 350px;
+    }
+
+    .image-box img {
+      width: 100%;
+      border-radius: 20px;
+    }
+
+    .search-box {
+      display: inline-flex;
+      align-items: center;
+      border: 2px solid #b7d7cc;
+      border-radius: 30px;
+      padding: 12px 24px;
+      margin-bottom: 30px;
+      background-color: #eef6f1;
+      font-weight: bold;
+      font-size: 22px;
+      max-width: 100%;
+    }
+
+    .button {
+      background: linear-gradient(to bottom right, #d5e9dc, #b7d7cc);
+      border: none;
+      border-radius: 25px;
+      padding: 14px 30px;
+      font-size: 20px;
+      font-family: 'Sarabun', sans-serif;
+      cursor: pointer;
+      margin: 15px auto 0;
+      display: block;
+      width: 100%;
+      max-width: 260px;
+      text-decoration: none;
+      color: #000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .button:hover {
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .content-box {
+      font-size: 18px;
+      color: #2d2d2d;
+      background-color: #f0f8f4;
+      margin: 10px auto 25px;
+      width: 100%;
+      max-width: 350px;
+      padding: 15px;
+      border-radius: 10px;
+      box-sizing: border-box;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="image-box">
+    <img src="https://www.gedgoodlife.com/wp-content/uploads/2024/06/600x600.webp" alt="ยาแก้ไข้" />
+  </div>
+
+  <div class="search-box">
+    ยาแก้ไข้
+  </div>
+
+  <div class="content-box">
+    <strong>ข้อห้ามใช้:</strong><br>
+    ห้ามใช้ในผู้ที่แพ้ส่วนประกอบของยา ผู้ที่มีโรคประจำตัวรุนแรง เช่น โรคตับ โรคไต หรือหญิงตั้งครรภ์ ควรปรึกษาแพทย์ก่อนใช้
+  </div>
+
+  <button class="button" onclick="toggleSection('usage')">วิธีใช้</button>
+  <div id="usage" class="content-box hidden">
+    รับประทานยาแก้ไข้ตามคำแนะนำบนฉลาก หรือปรึกษาแพทย์/เภสัชกร โดยปกติจะรับประทานครั้งละ 1-2 เม็ด ทุก 4-6 ชั่วโมง
+  </div>
+
+  <button class="button" onclick="toggleSection('precaution')">ข้อควรระวัง</button>
+  <div id="precaution" class="content-box hidden">
+    ไม่ควรใช้เกินขนาดที่กำหนด หลีกเลี่ยงการใช้ติดต่อกันนานโดยไม่ปรึกษาแพทย์ และระวังการใช้ร่วมกับยาอื่นๆ ที่อาจเกิดปฏิกิริยา
+  </div>
+
+  <button class="button" onclick="toggleSection('sideeffects')">อาการไม่พึงประสงค์</button>
+  <div id="sideeffects" class="content-box hidden">
+    อาจมีอาการแพ้ เช่น ผื่นคัน ปวดศีรษะ หรือเวียนหัว หากมีอาการรุนแรงควรหยุดใช้และพบแพทย์ทันที
+  </div>
+
+  <script>
+    function toggleSection(id) {
+      const section = document.getElementById(id);
+      section.classList.toggle("hidden");
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>อาการ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #e6f5fb;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background-color: #ffffff;
+      border-radius: 30px;
+      padding: 30px 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background-color: #f2fdf6;
+      border-radius: 25px;
+      padding: 12px 18px;
+      margin-bottom: 30px;
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .search-box input {
+      border: none;
+      background: none;
+      width: 100%;
+      font-size: 20px;
+      outline: none;
+      color: #333;
+    }
+
+    .symptom {
+      display: flex;
+      align-items: center;
+      background: linear-gradient(to right, #d5e9dc, #b7d7cc);
+      border-radius: 20px;
+      padding: 15px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .symptom:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    .symptom img {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      object-fit: cover;
+    }
+
+    .symptom-text {
+      margin-left: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      flex: 1;
+    }
+
+    .speaker-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 5px;
+      color: #333;
+      transition: transform 0.2s ease;
+    }
+
+    .speaker-btn:hover {
+      transform: scale(1.2);
+    }
+
+    .bottom-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(to bottom right, #f2fdf6, #cde5d4);
+      border: none;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      z-index: 100;
+    }
+
+    .bottom-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 600px) {
+      .symptom-text {
+        font-size: 16px;
+        margin-left: 15px;
+      }
+
+      .symptom img {
+        width: 50px;
+        height: 50px;
+      }
+
+      .container {
+        padding: 20px 15px;
+      }
+
+      .bottom-button {
+        width: 60px;
+        height: 60px;
+        font-size: 14px;
+      }
+    }
+    /* ✅ Modal Style */
+.tts-modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.tts-modal-content {
+  background: linear-gradient(to bottom right, #f2fdf6, #d9efe2);
+  padding: 30px 25px;
+  border-radius: 25px;
+  max-width: 90%;
+  width: 400px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  font-family: 'Sarabun', sans-serif;
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.tts-question {
+  font-size: 20px;
+  margin-bottom: 25px;
+  color: #333;
+  font-weight: bold;
+}
+
+.tts-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.tts-btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tts-btn.yes {
+  background-color: #b7d7cc;
+  color: #1a3d32;
+}
+
+.tts-btn.no {
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.tts-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* เพิ่ม animation ให้ดูนุ่มนวล */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- ✅ Modal ถามผู้ใช้ (TTS) -->
+  <div id="ttsModal" class="tts-modal">
+    <div class="tts-modal-content">
+      <p class="tts-question">คุณต้องการให้ฉันอ่านข้อความให้ฟังไหม?</p>
+      <div class="tts-buttons">
+        <button onclick="acceptTTS()" class="tts-btn yes">ใช่</button>
+        <button onclick="closeTTSModal()" class="tts-btn no">ไม่ใช่</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="search-box">
+      <input type="text" value="อาการ" readonly>
+    </div>
+
+    <a href="คัดจมูก.html" class="symptom">
+      <img src="https://e1.pngegg.com/pngimages/13/434/png-clipart-japon-allergie-rhinite-allergique-due-au-pollen-soufflage-du-nez-rhume-des-foins-medecine-interne-immunotherapie-allergene.png" alt="คัดจมูก">
+      <div class="symptom-text">อาการคัดจมูก / มีน้ำมูก</div>
+      <button class="speaker-btn" onclick="event.preventDefault(); openTTSModal('อาการคัดจมูก มีน้ำมูก')">🔊</button>
+
+    </a>
+
+    <a href="ไอ.html" class="symptom">
+      <img src="https://thumb.ac-illust.com/0d/0df77fe1825fdfe1f66ceaa69358aef0_t.jpeg" alt="ไอ">
+      <div class="symptom-text">อาการไอ</div>
+      <button class="speaker-btn" onclick="event.preventDefault(); speakThai('อาการไอ')">🔊</button>
+    </a>
+
+    <a href="ไข้ตัวร้อน.html" class="symptom">
+      <img src="https://png.pngtree.com/element_our/20200610/ourmid/pngtree-lying-boy-with-fever-image_2248337.jpg" alt="ไข้ตัวร้อน">
+      <div class="symptom-text">อาการไข้ตัวร้อน</div>
+      <button class="speaker-btn" onclick="event.preventDefault(); speakThai('อาการไข้ตัวร้อน')">🔊</button>
+    </a>
+
+    <a href="วิงเวียน.html" class="symptom">
+      <img src="https://thumb.ac-illust.com/46/460d444d46aff9c7363188440f24a61f_t.jpeg" alt="เวียนหัว">
+      <div class="symptom-text">อาการลมวิงเวียน</div>
+      <button class="speaker-btn" onclick="event.preventDefault(); speakThai('อาการลมวิงเวียน')">🔊</button>
+    </a>
+
+    <a href="ท้องอืด.html" class="symptom">
+      <img src="https://png.pngtree.com/png-vector/20221110/ourmid/pngtree-unhealthy-man-suffer-from-indigestion-png-image_6442180.png" alt="ท้องอืด">
+      <div class="symptom-text">อาการท้องอืดท้องเฟ้อ</div>
+      <button class="speaker-btn" onclick="event.preventDefault(); speakThai('อาการท้องอืดท้องเฟ้อ')">🔊</button>
+    </a>
+  </div>
+
+  <a href="อีกห้าโรค.html" class="bottom-button">Next</a>
+
+</div>
+<script>
+   let currentUtterance = null;
+let currentTextToSpeak = '';
+
+// ฟังก์ชันอ่านข้อความภาษาไทย
+function speakThai(text) {
+  if (currentUtterance) {
+    speechSynthesis.cancel();
+  }
+  currentUtterance = new SpeechSynthesisUtterance(text);
+  currentUtterance.lang = 'th-TH';
+  speechSynthesis.speak(currentUtterance);
+}
+
+// เปิด modal และอ่านข้อความใน modal
+function openTTSModal(text) {
+  currentTextToSpeak = text;
+  document.getElementById('ttsModal').style.display = 'flex';
+  speakThai(text);  // อ่านข้อความที่ส่งมา
+}
+
+// กดปุ่ม "ใช่" ใน modal
+function acceptTTS() {
+  // อ่านข้อความเพิ่มเติมถ้าต้องการ (หรือจะไม่อ่านอะไรเพิ่ม)
+  // speakThai("กำลังอ่านข้อความอื่นๆ...");
+  closeTTSModal();
+}
+
+// ปิด modal
+function closeTTSModal() {
+  if (currentUtterance) {
+    speechSynthesis.cancel(); // หยุดอ่านถ้ายังอ่านอยู่
+  }
+  document.getElementById('ttsModal').style.display = 'none';
+}
+
+// เมื่อโหลดหน้าเว็บ ให้เปิด modal พร้อมอ่านข้อความถาม
+window.onload = function () {
+  openTTSModal("คุณต้องการให้ฉันอ่านข้อความให้ฟังไหม?");
+};
+
+
+
+  </script>
+</body>
+</html>

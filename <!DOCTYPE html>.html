@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>อาการ</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #e6f5fb;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: auto;
+      background-color: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background-color: #edf7f3;
+      border-radius: 25px;
+      padding: 10px 15px;
+      margin-bottom: 20px;
+    }
+
+    .search-box input {
+      border: none;
+      background: none;
+      width: 100%;
+      font-size: 18px;
+      outline: none;
+    }
+
+    .symptom {
+      display: flex;
+      align-items: center;
+      background: linear-gradient(90deg, #cde5d4, #b9d9c8);
+      border-radius: 20px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .symptom-text {
+      margin-left: 15px;
+      font-size: 18px;
+    }
+
+    .symptom img {
+      width: 50px;
+      height: 50px;
+    }
+
+    .bottom-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: white;
+      border: 2px solid #999;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      text-align: center;
+      font-size: 22px;
+      line-height: 38px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="search-box">
+    🔍 <input type="text" value="อาการ">
+  </div>
+
+  <div class="symptom">
+    <img src="https://cdn-icons-png.flaticon.com/512/3356/3356938.png" alt="คัดจมูก">
+    <div class="symptom-text">อาการคัดจมูก / มีน้ำมูก</div>
+  </div>
+
+  <div class="symptom">
+    <img src="https://cdn-icons-png.flaticon.com/512/3621/3621400.png" alt="ไอ">
+    <div class="symptom-text">อาการไอ</div>
+  </div>
+
+  <div class="symptom">
+    <img src="https://cdn-icons-png.flaticon.com/512/4255/4255812.png" alt="ไข้ตัวร้อน">
+    <div class="symptom-text">อาการไข้ตัวร้อน</div>
+  </div>
+
+  <div class="symptom">
+    <img src="https://cdn-icons-png.flaticon.com/512/3984/3984301.png" alt="เวียนหัว">
+    <div class="symptom-text">อาการลมวิงเวียน</div>
+  </div>
+</div>
+
+<div class="bottom-button">✔</div>
+
+</body>
+</html>

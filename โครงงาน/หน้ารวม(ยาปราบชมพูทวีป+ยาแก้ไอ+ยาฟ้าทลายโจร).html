@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ยาที่ต้องใช้</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 30px 15px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .search-box {
+      display: inline-flex;
+      align-items: center;
+      border: 2px solid #b7d7cc;
+      border-radius: 30px;
+      padding: 12px 24px;
+      margin-bottom: 40px;
+      background-color: #eef6f1;
+      font-weight: bold;
+      font-size: 1.4rem;
+      max-width: 100%;
+    }
+
+    .symptom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1000px;
+      margin-bottom: 40px;
+    }
+
+  .symptom-image-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: linear-gradient(145deg, #e3f2eb, #c8e4d1);
+  border-radius: 20px;
+  padding: 20px 15px;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  color: inherit;
+}
+
+.symptom-image-box:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(145deg, #d8efe2, #bde1cb);
+}
+
+.symptom-image-box img {
+  width: 80px;
+  height: auto;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.symptom-image-box:hover img {
+  transform: scale(1.1);
+}
+
+.symptom-text {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #2d4739;
+}
+
+
+    .button-group {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      background: linear-gradient(to bottom right, #d5e9dc, #b7d7cc);
+      border: none;
+      border-radius: 25px;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      font-family: 'Sarabun', sans-serif;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      text-decoration: none;
+      color: #000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      max-width: 90vw;
+    }
+
+    .button:hover {
+      transform: scale(1.07);
+      background-color: #c8e4d1;
+    }
+
+    .bottom-button,
+    .back-button {
+      position: fixed;
+      bottom: 20px;
+      background: linear-gradient(to bottom right, #f2fdf6, #cde5d4);
+      border: none;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      z-index: 10;
+    }
+
+    .bottom-button {
+      right: 20px;
+    }
+
+    .back-button {
+      left: 20px;
+    }
+
+    .bottom-button:hover,
+    .back-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      color: #000;
+    }
+
+    @media (min-width: 768px) {
+      .button {
+        font-size: 1.2rem;
+        padding: 14px 40px;
+        max-width: 260px;
+      }
+
+      .bottom-button,
+      .back-button {
+        width: 90px;
+        height: 90px;
+        font-size: 1rem;
+      }
+
+      .symptom-image-box img {
+        width: 80px;
+      }
+
+      .symptom-text {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="search-box">
+    ยาที่ต้องใช้
+  </div>
+
+  <div class="symptom-grid"> 
+
+  <a href="ยาปราบชมพูทวีป.html" class="symptom-image-box">
+    <img src="https://cr.lnwfile.com/it7d9c.jpg" alt="">
+    <div class="symptom-text">ยาปราบชมพูทวีป</div>
+  </a>
+
+  <a href="ฟ้าทลายโจร.html" class="symptom-image-box">
+    <img src="https://allwellhealthcare.com/wp-content/uploads/2021/08/andrographolide-5.jpg" alt="">
+    <div class="symptom-text">ฟ้าทะลายโจร</div>
+  </a>
+
+  
+
+  <a href="ยาแก้ไอ.html" class="symptom-image-box">
+    <img src="https://www.clickzy.com/media/contents/Health-Beauty/Health/Cough-Relief/cough-relief-08.jpg" alt="">
+    <div class="symptom-text">ยาแก้ไอ</div>
+  </a>
+
+</div>
+
+
+ 
+
+  <a href="โครงงาน.html" class="back-button">Back</a>
+
+</body>
+</html>
+
+</head>
+<body>
+    
+</body>
+</html>

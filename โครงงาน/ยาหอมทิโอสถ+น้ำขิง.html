@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>อาการไอ</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: linear-gradient(to bottom right, #f0fdfa, #e2f0e8);
+      margin: 0;
+      padding: 30px 15px 100px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .search-box {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #2d2d2d;
+      margin-bottom: 30px;
+      background: #ffffff;
+      padding: 14px 28px;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .symptom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .symptom-image-box {
+      background: linear-gradient(145deg, #d7ede2, #b9dccc);
+      border-radius: 25px;
+      padding: 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-decoration: none;
+      color: #000;
+    }
+
+    .symptom-image-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .symptom-image-box img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 12px;
+    }
+
+    .symptom-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #2f2f2f;
+    }
+
+    .bottom-button, .back-button {
+      position: fixed;
+      bottom: 20px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(to bottom right, #f2fdf6, #cde5d4);
+      border: none;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      z-index: 10;
+    }
+
+    .bottom-button {
+      right: 20px;
+    }
+
+    .back-button {
+      left: 20px;
+    }
+
+    .bottom-button:hover,
+    .back-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      color: #000;
+    }
+
+    @media (min-width: 768px) {
+      .symptom-image-box img {
+        width: 90px;
+        height: 90px;
+      }
+
+      .symptom-text {
+        font-size: 1.2rem;
+      }
+
+      .bottom-button, .back-button {
+        width: 90px;
+        height: 90px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="search-box">ยาที่ต้องใช้</div>
+
+  <div class="symptom-grid">
+
+    <a href="ยาหอมทิพโอสถ.html" class="symptom-image-box">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSL7aWOFpoXWbsHlZTwwpAsA1pE-AyrV-XBHg&s" alt="มีเสลดเหนียว">
+      <div class="symptom-text">ยาบัวบก</div>
+    </a>
+
+    <a href="น้ำขิง.html" class="symptom-image-box">
+      <img src="https://static.thairath.co.th/media/dFQROr7oWzulq5Fa4vQ0DRRpGzXbTd0KPqd9TtDijyfnzzR7H3MNZyLACc2TWP0u1KM.jpg" alt="เสลดแห้ง เจ็บคอ">
+      <div class="symptom-text">ยามะระขี้นก</div>
+    </a>
+
+  
+
+   
+
+   
+
+  </div>
+
+  <!-- ปุ่มนำทาง (ถ้าต้องการสามารถใส่ href จริงได้) -->
+  <a href="#" class="back-button">Back</a>
+  <a href="#" class="bottom-button">Next</a>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ยาแก้ไอ</title>
+  <style>
+ body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 30px 15px;
+      text-align: center;
+    }
+
+    .image-box {
+      background: linear-gradient(to bottom right, #d5e9dc, #b7d7cc);
+      border-radius: 30px;
+      padding: 20px;
+      margin: 0 auto 30px;
+      max-width: 350px;
+    }
+
+    .image-box img {
+      width: 100%;
+      border-radius: 20px;
+    }
+
+    .search-box {
+      display: inline-flex;
+      align-items: center;
+      border: 2px solid #b7d7cc;
+      border-radius: 30px;
+      padding: 12px 24px;
+      margin-bottom: 30px;
+      background-color: #eef6f1;
+      font-weight: bold;
+      font-size: 22px;
+      max-width: 100%;
+    }
+
+    .button {
+      background: linear-gradient(to bottom right, #d5e9dc, #b7d7cc);
+      border: none;
+      border-radius: 25px;
+      padding: 14px 30px;
+      font-size: 20px;
+      font-family: 'Sarabun', sans-serif;
+      cursor: pointer;
+      margin: 15px auto 0;
+      display: block;
+      width: 100%;
+      max-width: 260px;
+      text-decoration: none;
+      color: #000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .button:hover {
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .content-box {
+      font-size: 18px;
+      color: #2d2d2d;
+      background-color: #f0f8f4;
+      margin: 10px auto 25px;
+      width: 100%;
+      max-width: 350px;
+      padding: 15px;
+      border-radius: 10px;
+      box-sizing: border-box;
+      text-align: left;
+    }
+    
+    .bottom-button {
+      position: fixed;
+      bottom: 50px;
+      right: 40px;
+      background: linear-gradient(to bottom right, #f2fdf6, #cde5d4);
+      border: none;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bottom-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      color: #000;}
+  </style>
+</head>
+<body>
+
+  <div class="image-box">
+    <img src="https://www.clickzy.com/media/contents/Health-Beauty/Health/Cough-Relief/cough-relief-08.jpg" alt="ยาแก้ไอ" />
+  </div>
+
+  <div class="search-box">
+    ยาแก้ไอ
+  </div>
+
+  <div class="content-box">
+    <strong>ข้อห้ามใช้:</strong><br>
+    ไม่ควรใช้ในผู้ที่แพ้ส่วนผสมของยาแก้ไอ ผู้ที่มีโรคประจำตัวที่รุนแรง เช่น โรคหัวใจ หรือ หญิงตั้งครรภ์และให้นมบุตร ควรปรึกษาแพทย์ก่อนใช้
+  </div>
+
+  <button class="button" onclick="toggleSection('usage')">วิธีใช้</button>
+  <div id="usage" class="content-box hidden">
+    รับประทานยาแก้ไอตามคำแนะนำบนฉลาก หรือปรึกษาแพทย์/เภสัชกร โดยปกติจะรับประทานวันละ 3-4 ครั้ง หลังอาหาร
+  </div>
+
+  <button class="button" onclick="toggleSection('precaution')">ข้อควรระวัง</button>
+  <div id="precaution" class="content-box hidden">
+    ควรใช้ยาในปริมาณที่เหมาะสม หลีกเลี่ยงการใช้ติดต่อกันเป็นเวลานาน หากมีอาการแพ้หรือผิดปกติ ควรหยุดใช้และพบแพทย์
+  </div>
+
+  <button class="button" onclick="toggleSection('sideeffects')">อาการไม่พึงประสงค์</button>
+  <div id="sideeffects" class="content-box hidden">
+    อาจเกิดอาการง่วงซึม เวียนหัว คลื่นไส้ หรือผื่นคัน หากอาการรุนแรงควรหยุดใช้และพบแพทย์ทันที
+  </div>
+
+  <script>
+    function toggleSection(id) {
+      const section = document.getElementById(id);
+      section.classList.toggle("hidden");
+    }
+  </script>
+
+  <a href="ฟ้าทลายโจรมี+ยาแก้ไอ.html" class="bottom-button">Next
+
+</body>
+</html>

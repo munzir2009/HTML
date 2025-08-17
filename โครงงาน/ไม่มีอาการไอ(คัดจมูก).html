@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>อาการไข้ตัวร้อน</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 30px 15px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .search-box {
+      display: inline-flex;
+      align-items: center;
+      border: 2px solid #b7d7cc;
+      border-radius: 30px;
+      padding: 12px 24px;
+      margin-bottom: 40px;
+      background-color: #eef6f1;
+      font-weight: bold;
+      font-size: 1.4rem;
+      max-width: 100%;
+    }
+
+    .symptom-image-box {
+      background: linear-gradient(to bottom right, #d5e9dc, #b7d7cc);
+      border-radius: 30px;
+      padding: 20px;
+      margin-bottom: 40px;
+      max-width: 100%;
+      width: 350px;
+    }
+
+    .symptom-image-box img {
+      width: 60%;
+      max-width: 180px;
+      margin-bottom: 15px;
+    }
+
+    .symptom-text {
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      border: none;
+      border-radius: 25px;
+      padding: 12px 30px;
+      font-size: 1.2rem;
+      font-family: 'Sarabun', sans-serif;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      text-decoration: none;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      max-width: 90vw;
+    }
+
+    .button:hover {
+      transform: scale(1.07);
+    }
+
+    .button-yes {
+      background: linear-gradient(to bottom right, #a8e6a1, #6fcf97);
+    }
+
+    .button-yes:hover {
+      background: linear-gradient(to bottom right, #96d991, #5ec98b);
+    }
+
+    .button-no {
+      background: linear-gradient(to bottom right, #f8a5a5, #f56c6c);
+    }
+
+    .button-no:hover {
+      background: linear-gradient(to bottom right, #f58b8b, #e55353);
+    }
+
+    @media (min-width: 768px) {
+      .button {
+        font-size: 1.2rem;
+        padding: 14px 40px;
+        max-width: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="search-box">
+    อาการไข้ตัวร้อน
+  </div>
+
+  <div class="symptom-image-box">
+    <img src="https://png.pngtree.com/element_our/20200610/ourmid/pngtree-fever-symptoms-image_2249967.jpg" alt="ไข้ตัวร้อน">
+    <div class="symptom-text">มีอาการ ไข้ตัวร้อน</div>
+  </div>
+
+  <div class="button-group">
+    <a href="หน้ารวมยา(ยาปราบชมพูทวีป+ยาแก้ไข้).html" class="button button-yes">ใช่</a>
+    <a href="ยาปราบชมพูทวีป.html" class="button button-no">ไม่ใช่</a>
+  </div>
+
+</body>
+</html>
+

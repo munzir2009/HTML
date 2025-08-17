@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ลมวิงเวียน</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 5vw 4vw;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .search-box {
+      display: inline-flex;
+      align-items: center;
+      border: 2px solid #b7d7cc;
+      border-radius: 30px;
+      padding: 10px 20px;
+      margin-bottom: 30px;
+      background-color: #eef6f1;
+      font-weight: bold;
+      font-size: 5vw;
+      max-width: 100%;
+    }
+
+    .symptom-image-box {
+      background: linear-gradient(to bottom right, #d5e9dc, #b7d7cc);
+      border-radius: 30px;
+      padding: 20px;
+      margin-bottom: 30px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .symptom-image-box img {
+      width: 50%;
+      max-width: 180px;
+      margin-bottom: 15px;
+    }
+
+    .symptom-text {
+      font-size: 5vw;
+      font-weight: bold;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .button {
+      border: none;
+      border-radius: 25px;
+      padding: 12px 24px;
+      font-size: 4.5vw;
+      font-family: 'Sarabun', sans-serif;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      text-decoration: none;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .button:hover {
+      transform: scale(1.07);
+    }
+
+    .button-yes {
+      background: linear-gradient(to bottom right, #a8e6a1, #6fcf97);
+    }
+
+    .button-yes:hover {
+      background: linear-gradient(to bottom right, #96d991, #5ec98b);
+    }
+
+    .button-no {
+      background: linear-gradient(to bottom right, #f8a5a5, #f56c6c);
+    }
+
+    .button-no:hover {
+      background: linear-gradient(to bottom right, #f58b8b, #e55353);
+    }
+
+    .bottom-button,
+    .back-button {
+      position: fixed;
+      bottom: 20px;
+      background: linear-gradient(to bottom right, #f2fdf6, #cde5d4);
+      border: none;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: bold;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      z-index: 10;
+    }
+
+    .bottom-button {
+      right: 20px;
+    }
+
+    .back-button {
+      left: 20px;
+    }
+
+    .bottom-button:hover,
+    .back-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      color: #000;
+    }
+
+    @media (min-width: 768px) {
+      .search-box {
+        font-size: 24px;
+      }
+
+      .symptom-text {
+        font-size: 24px;
+      }
+
+      .button {
+        font-size: 20px;
+        padding: 14px 40px;
+      }
+
+      .back-button,
+      .bottom-button {
+        width: 80px;
+        height: 80px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="search-box">
+    ลมวิงเวียน
+  </div>
+
+  <div class="symptom-image-box">
+    <img src="https://png.pngtree.com/png-clipart/20200411/ourmid/pngtree-coughing-symptoms-of-coronavirus-illustration-in-hand-drawn-style-png-image_2181911.jpg" alt="">
+    <div class="symptom-text">มีอาการวิงเวียน โคลงเคลงทรงตัวไม่อยู่ รู้สึกบ้านหมุน</div>
+  </div>
+
+  <div class="button-group">
+    <a href="มีอาการไอขนะที่มีอาการคัดจมูก(คัดจมูก).html" class="button button-yes">ใช่</a>
+    <a href="ไม่มีอาการไอ(คัดจมูก).html" class="button button-no">ไม่ใช่</a>
+  </div>
+
+  <a href="โครงงาน.html" class="back-button">Back</a>
+
+  <!-- ✅ JavaScript สำหรับอ่านข้อความ -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const textElement = document.querySelector('.symptom-text');
+      const textToSpeak = textElement ? textElement.innerText : '';
+
+      if ('speechSynthesis' in window && textToSpeak) {
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        utterance.lang = 'th-TH'; // ภาษาไทย
+        utterance.rate = 1;       // ความเร็วปกติ
+        utterance.pitch = 1;      // โทนเสียงปกติ
+
+        speechSynthesis.speak(utterance);
+      }
+    });
+  </script>
+
+</body>
+</html>

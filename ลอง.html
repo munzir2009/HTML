@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ซ่อนและแสดงข้อความ</title>
+  <style>
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ข้อความที่ถูกซ่อนไว้ -->
+  <p id="myText" class="hidden">สวัสดี! นี่คือข้อความที่ถูกซ่อนอยู่</p>
+
+  <!-- ปุ่มเปิดข้อความ -->
+  <button onclick="showText()">แสดงข้อความ</button>
+
+  <script>
+    function showText() {
+      document.getElementById("myText").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
